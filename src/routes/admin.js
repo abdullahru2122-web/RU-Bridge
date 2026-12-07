@@ -56,7 +56,7 @@ module.exports = function registerAdminRoutes(app, { db, config, services, auth 
     const oldPost = oldest("SELECT MIN(updated_at) AS t FROM posts WHERE status='pending_review'");
     if (oldPost && days(oldPost) >= 2) insights.push({ tone: 'gold', text: `The oldest post in the review queue has waited ${days(oldPost)} days.`, target: 'posts' });
     const repeat = db.prepare(`SELECT u.full_name, COUNT(*) AS n FROM reports r JOIN posts p ON p.id=r.post_id JOIN users u ON u.id=p.author_id
-      WHERE r.created_at > ? GROUP BY p.author_id HAVING COUNT(*) >= 3 ORDER BY n DESC LIMIT 1`).get(new Date(Date.now() - 30 * 864e5).toISOString());
+      WHERE r.created_at > ? GROUP BY p.author_id, u.full_name HAVING COUNT(*) >= 3 ORDER BY n DESC LIMIT 1`).get(new Date(Date.now() - 30 * 864e5).toISOString());
     if (repeat) insights.push({ tone: 'red', text: `${repeat.full_name}'s content received ${repeat.n} reports in the last 30 days.`, target: 'reports' });
     res.json({ ...summary, insights, permissions: { verify: auth.can(req.user, 'verify'), moderate: auth.can(req.user, 'moderate'), manageAdmins: auth.can(req.user, 'manageAdmins') } });
   });
