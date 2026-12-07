@@ -67,11 +67,11 @@ module.exports = function registerMessageRoutes(app, { db, services, auth }) {
   app.patch('/api/collaboration-requests/:id', requireStudent, (req, res) => {
     const status = asString(req.body.status);
     const row = db.prepare("SELECT * FROM collaboration_requests WHERE id=? AND status='pending'").get(req.params.id);
-    if (!row) return res.status(404).json({ error: 'Request not found or already answered.', code: 'NOT_FOUND' });
+    if (!row) return res.status(404).json({ error: 'This request was already answered. An accepted collaboration cannot be cancelled.', code: 'NOT_FOUND' });
     if (['accepted', 'declined'].includes(status)) {
       if (row.recipient_id !== req.user.id) return res.status(403).json({ error: 'Only the recipient can answer this request.', code: 'FORBIDDEN' });
     } else if (status === 'cancelled') {
-      if (row.requester_id !== req.user.id) return res.status(403).json({ error: 'Only the sender can withdraw this request.', code: 'FORBIDDEN' });
+      if (row.requester_id !== req.user.id) return res.status(403).json({ error: 'Only the sender can cancel this request.', code: 'FORBIDDEN' });
     } else {
       return res.status(400).json({ error: 'Status must be accepted, declined or cancelled.', code: 'VALIDATION' });
     }

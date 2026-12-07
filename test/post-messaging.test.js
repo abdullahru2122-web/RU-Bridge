@@ -42,3 +42,45 @@ test('Message the author of a post', async () => {
     await s.stop();
   }
 });
+
+test('Profile from a post, and cancelling collaboration requests', async () => {
+  const s = await startServer();
+  try {
+    const admin = await s.login(ADMIN.email, ADMIN.password, 'admin');
+    const author = await s.approvedStudent(admin.cookie, { fullName: 'Request Author' });
+    const reader = await s.approvedStudent(admin.cookie, { fullName: 'Request Reader' });
+
+    // A verified student can open another student's profile; it reports the connection state.
+    const prof = await s.req(`/api/students/${author.id}`, { cookie: reader.cookie });
+    assert.equal(prof.status, 200);
+    assert.equal(prof.data.student.connection.state, 'none');
+
+    // A pending (unverified) student cannot open profiles.
+    const { form, values } = s.registrationForm({ fullName: 'Still Pending' });
+    assert.equal((await s.req('/api/auth/register', { method: 'POST', form })).status, 201);
+    const pending = await s.login(values.email, values.password);
+    assert.ok(pending.cookie, 'pending student is signed in');
+    assert.equal((await s.req('/api/posts?limit=5', { cookie: pending.cookie })).status, 200, 'pending student can still read the feed');
+    assert.notEqual((await s.req(`/api/students/${author.id}`, { cookie: pending.cookie })).status, 200);
+
+    // Send, see it as "request-sent" with its id, then cancel it while it is pending.
+    const first = await s.req('/api/collaboration-requests', { method: 'POST', cookie: reader.cookie, body: { recipientId: author.id, message: 'Shall we work together on a survey?' } });
+    assert.equal(first.status, 201);
+    const sent = (await s.req(`/api/students/${author.id}`, { cookie: reader.cookie })).data.student.connection;
+    assert.equal(sent.state, 'request-sent');
+    assert.ok(sent.requestId);
+    assert.equal((await s.req(`/api/collaboration-requests/${sent.requestId}`, { method: 'PATCH', cookie: author.cookie, body: { status: 'cancelled' } })).status, 403, 'only the sender can cancel');
+    assert.equal((await s.req(`/api/collaboration-requests/${sent.requestId}`, { method: 'PATCH', cookie: reader.cookie, body: { status: 'cancelled' } })).status, 200);
+    assert.equal((await s.req(`/api/students/${author.id}`, { cookie: reader.cookie })).data.student.connection.state, 'none');
+
+    // Once accepted, the request can no longer be cancelled.
+    const again = await s.req('/api/collaboration-requests', { method: 'POST', cookie: reader.cookie, body: { recipientId: author.id, message: 'Trying again — interested in your project.' } });
+    assert.equal(again.status, 201);
+    const rid = (await s.req(`/api/students/${author.id}`, { cookie: reader.cookie })).data.student.connection.requestId;
+    assert.equal((await s.req(`/api/collaboration-requests/${rid}`, { method: 'PATCH', cookie: author.cookie, body: { status: 'accepted' } })).status, 200);
+    assert.equal((await s.req(`/api/collaboration-requests/${rid}`, { method: 'PATCH', cookie: reader.cookie, body: { status: 'cancelled' } })).status, 404, 'accepted cannot be cancelled');
+    assert.equal((await s.req(`/api/students/${author.id}`, { cookie: reader.cookie })).data.student.connection.state, 'connected');
+  } finally {
+    await s.stop();
+  }
+});

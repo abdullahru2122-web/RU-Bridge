@@ -258,7 +258,7 @@
   function connectButton(id, name, connection) {
     const st = connection ? connection.state : 'none';
     if (st === 'connected') return `<a class="btn primary small" href="#/messages/${esc(id)}">${icon('chat', 14)} Message</a>`;
-    if (st === 'request-sent') return '<span class="pill tone-gold">Request sent</span>';
+    if (st === 'request-sent') return `<span class="pill tone-gold">Request sent</span>${connection.requestId ? `<button class="ghost small" type="button" data-act="answer-collab" data-id="${esc(connection.requestId)}" data-status="cancelled">Cancel collaboration request</button>` : ''}`;
     if (st === 'request-received') return '<a class="btn primary small" href="#/messages">Respond to request</a>';
     return `<button class="primary small" type="button" data-act="connect" data-id="${esc(id)}" data-name="${esc(name)}">${icon('send', 14)} Send collaboration request</button>`;
   }
@@ -416,9 +416,9 @@
       <div class="card-top"><span class="pill tone-${info.tone}">${icon(info.icon, 13)} ${esc(postTypeLabel(p))}</span><span class="hint grow">${esc(RB.when(p.publishedAt))}</span></div>
       <h3>${esc(p.title)}</h3>
       ${p.body && p.body !== p.title ? `<p class="card-text clamp">${esc(p.body)}</p>` : ''}
-      <div class="card-foot">${official ? `<span class="role-badge">${icon('shield', 13)} RU Bridge Admin</span>` : `${avatar(p.authorName, 26, p.authorAvatarUrl)}<span><b>${esc(p.authorName)}</b>${who ? ` · ${who}` : ''}</span>`}
+      <div class="card-foot">${official ? `<span class="role-badge">${icon('shield', 13)} RU Bridge Admin</span>` : own || pending ? `${avatar(p.authorName, 26, p.authorAvatarUrl)}<span><b>${esc(p.authorName)}</b>${who ? ` · ${who}` : ''}</span>` : `<a href="#/student/${esc(p.authorId)}" style="display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none" title="View ${esc(p.authorName)}'s profile">${avatar(p.authorName, 26, p.authorAvatarUrl)}<span><b>${esc(p.authorName)}</b>${who ? ` · ${who}` : ''}</span></a>`}
         <span class="post-actions"><button class="ghost small" type="button" data-act="open-post" data-id="${esc(p.id)}">${icon('chat', 14)} ${p.commentCount} · Read</button>
-        ${own || pending || official ? '' : `<a class="btn primary small" href="#/messages/${esc(p.authorId)}">${icon('chat', 14)} Message</a>`}
+        ${own || pending || official ? '' : `<a class="btn ghost small" href="#/student/${esc(p.authorId)}">Profile</a><a class="btn primary small" href="#/messages/${esc(p.authorId)}">${icon('chat', 14)} Message</a>`}
         ${own || pending ? '' : `<button class="quiet small" type="button" data-act="report-post" data-id="${esc(p.id)}" aria-label="Report post">${icon('flag', 14)} Report</button>`}</span></div>
     </article>`;
   }
@@ -441,7 +441,7 @@
       ${p.body && p.body !== p.title ? `<div class="quote">${esc(p.body)}</div>` : ''}
       <div><h3>Comments (${comments.length})</h3><div id="comments">${comments.length ? comments.map(commentRow(p.id)).join('') : '<p class="muted" id="noComments">No comments yet.</p>'}</div></div>
       ${pending ? RB.notice('Commenting and reporting open after an Admin verifies your account.', 'warn') : `<form class="stack" id="commentForm"><label class="field">Add a comment<textarea name="body" required maxlength="1000" rows="2" placeholder="Be helpful and respectful."></textarea><small>Comments appear immediately. Moderators remove comments that break the rules.</small></label>
-        <div class="form-msg"></div><div class="dialog-actions">${p.authorId !== state.user.id ? `<button class="quiet" type="button" data-act="report-post" data-id="${esc(p.id)}">${icon('flag', 14)} Report post</button>` : ''}<button class="primary" type="submit">Comment</button></div></form>`}`, { wide: true });
+        <div class="form-msg"></div><div class="dialog-actions">${p.authorId !== state.user.id && !official ? `<button class="ghost" type="button" data-act="goto-from-modal" data-href="#/student/${esc(p.authorId)}">View profile</button><button class="ghost" type="button" data-act="goto-from-modal" data-href="#/messages/${esc(p.authorId)}">${icon('chat', 14)} Message</button>` : ''}${p.authorId !== state.user.id ? `<button class="quiet" type="button" data-act="report-post" data-id="${esc(p.id)}">${icon('flag', 14)} Report post</button>` : ''}<button class="primary" type="submit">Comment</button></div></form>`}`, { wide: true });
     const form = $('#commentForm', dlg);
     if (form) RB.bindForm(form, async (f) => {
       const { comment } = await api(`/api/posts/${encodeURIComponent(p.id)}/comments`, { method: 'POST', body: { body: f.body.value } });
@@ -581,7 +581,7 @@
       ${reqs.incoming.map((r) => `<div class="card request-card">${avatar(r.otherName, 40)}<div class="grow"><b>${esc(r.otherName)}</b> <span class="hint">${esc(r.otherDepartment)} · ${esc(RB.when(r.createdAt))}</span>${r.message ? `<p class="card-text">“${esc(r.message)}”</p>` : ''}
         <div class="card-actions"><button class="primary small" type="button" data-act="answer-collab" data-id="${esc(r.id)}" data-status="accepted">Accept</button><button class="ghost small" type="button" data-act="answer-collab" data-id="${esc(r.id)}" data-status="declined">Decline</button><button class="quiet small" type="button" data-act="open-student" data-id="${esc(r.otherId)}">Profile</button></div></div></div>`).join('')}
       ${reqs.outgoing.map((r) => `<div class="card request-card">${avatar(r.otherName, 40)}<div class="grow"><b>${esc(r.otherName)}</b> <span class="pill tone-gold">Waiting for reply</span>${r.message ? `<p class="card-text">“${esc(r.message)}”</p>` : ''}
-        <div class="card-actions"><button class="quiet small" type="button" data-act="answer-collab" data-id="${esc(r.id)}" data-status="cancelled">Withdraw</button></div></div></div>`).join('')}
+        <div class="card-actions"><button class="quiet small" type="button" data-act="answer-collab" data-id="${esc(r.id)}" data-status="cancelled">Cancel collaboration request</button></div></div></div>`).join('')}
       </div></section>` : '';
     const list = conv.conversations;
     content.innerHTML = `<div class="page-head"><div><h1>Messages</h1><p>Message students who accepted your collaboration request, share a team with you, or wrote a post you replied to.</p></div><div class="actions"><a class="btn ghost" href="#/match">${icon('compass', 15)} Find partners</a></div></div>
@@ -715,6 +715,7 @@
   const ACTIONS = {
     'sign-out': () => RB.signOut(),
     'open-student': (el) => go(`#/student/${el.dataset.id}`),
+    'goto-from-modal': (el) => { RB.closeModal(); go(el.dataset.href); },
     'open-project': (el) => openProject(el.dataset.id),
     'area-search': (el) => { state.projectFilters = { q: el.dataset.q, sort: 'relevant' }; go('#/projects'); },
     'open-post': (el) => openPost(el.dataset.id),
