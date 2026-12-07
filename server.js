@@ -23,7 +23,7 @@ const server = app.listen(config.port, () => {
   console.log('\nRU Bridge is running.');
   console.log(`  Website:   http://localhost:${config.port}`);
   console.log(`  Health:    http://localhost:${config.port}/api/health`);
-  console.log(`  Database:  ${config.dbPath}`);
+  console.log(`  Database:  ${config.databaseUrl ? 'Supabase PostgreSQL (schema: ru_bridge)' : config.dbPath}`);
   console.log('  Admin passwords and account status are never reset when the server restarts.\n');
 });
 

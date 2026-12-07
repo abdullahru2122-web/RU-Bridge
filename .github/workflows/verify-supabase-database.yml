@@ -1,0 +1,35 @@
+name: Verify Supabase database branch
+
+on:
+  push:
+    branches:
+      - fix/supabase-persistent-database
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Syntax check
+        run: npm run check
+      - name: Test PostgreSQL SQL compatibility and existing workflows
+        run: >-
+          node --test --test-timeout=180000
+          test/pg-sync.test.js
+          test/admin-permissions.test.js
+          test/auth.test.js
+          test/clubs-events.test.js
+          test/community.test.js
+          test/migrations.test.js
+          test/projects.test.js
+          test/v4.test.js

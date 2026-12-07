@@ -3,9 +3,13 @@
 A university collaboration platform for students of the **University of Rajshahi**: find research partners,
 form project teams, join clubs and events, and take part in a moderated Campus Community.
 
-**Stack:** HTML, CSS and vanilla JavaScript · Node.js 22.13+ · Express 5 · SQLite (built-in `node:sqlite`)
+**Stack:** HTML, CSS and vanilla JavaScript · Node.js 22.13+ · Express 5 · SQLite locally; optional Supabase PostgreSQL for persistent deployment
 
 > Windows step-by-step instructions (Bangla + English) are in **START_HERE.txt**.
+
+## Persistent Supabase database on Render
+
+To keep student accounts, posts, projects, messages, and other database records across Render redeploys, follow [the Supabase setup guide](docs/SUPABASE_DATABASE_SETUP.md). Local development and tests continue to use SQLite when `DATABASE_URL` is not set.
 
 ## Quick start
 
