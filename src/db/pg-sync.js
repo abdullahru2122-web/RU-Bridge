@@ -157,9 +157,17 @@ function createPostgresSyncDatabase(connectionString, options = {}) {
   });
   const timeoutMs = Number(options.timeoutMs || REQUEST_TIMEOUT_MS);
 
+  // Reuse one response buffer for all database operations. Allocating a 16 MiB
+  // SharedArrayBuffer for every query caused large transient memory spikes on
+  // Render's small instances, especially while migrations issued many queries.
+  const shared = new SharedArrayBuffer(HEADER_BYTES + MAX_RESPONSE_BYTES);
+  const header = new Int32Array(shared, 0, 2);
+
   function request(payload) {
-    const shared = new SharedArrayBuffer(HEADER_BYTES + MAX_RESPONSE_BYTES);
-    const header = new Int32Array(shared, 0, 2);
+    // A previous request leaves the completion flag set; clear it before posting
+    // the next operation so Atomics.wait cannot return on a stale notification.
+    Atomics.store(header, 1, 0);
+    Atomics.store(header, 0, 0);
     worker.postMessage({ ...payload, shared });
     const waitResult = Atomics.wait(header, 0, 0, timeoutMs);
     if (waitResult === 'timed-out') {
