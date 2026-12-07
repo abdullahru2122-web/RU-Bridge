@@ -13,6 +13,7 @@ function loadConfig(env = process.env) {
     port: Number(env.PORT || 3000),
     sessionSecret: env.SESSION_SECRET || '',
     dbPath: path.resolve(env.DATABASE_PATH || path.join(ROOT, 'data', 'ru_bridge.sqlite')),
+    databaseUrl: env.DATABASE_URL || '',
     privateIdDir: path.resolve(env.PRIVATE_ID_DIR || path.join(ROOT, 'private_storage', 'id_cards')),
     avatarDir: path.resolve(env.AVATAR_DIR || path.join(ROOT, 'private_storage', 'avatars')),
     publicDir: path.join(ROOT, 'public'),
