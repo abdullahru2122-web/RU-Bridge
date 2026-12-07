@@ -13,6 +13,6 @@ On startup, RU Bridge creates its own ru_bridge schema and applies the existing 
 ## Important notes
 
 - Keep DATABASE_URL unset for local SQLite development and existing SQLite tests.
-- PostgreSQL-backed queries use a synchronous compatibility bridge so the current route code does not need a large asynchronous rewrite immediately. This is intended as a low-change migration path for the current single-instance demo; each database call waits for a network round trip and can be slower than a native asynchronous PostgreSQL implementation.
+- PostgreSQL-backed queries use a synchronous compatibility bridge to preserve the existing route APIs without a large immediate asynchronous rewrite. Each database call waits for a network round trip and blocks the Node.js main thread, so this is suitable only for a low-traffic, single-instance demo. A native asynchronous PostgreSQL refactor is a better long-term option.
 - Keep SESSION_SECRET, SEED_ADMIN_PASSWORD, and DATABASE_URL private. Never paste their values into chat or commit them to GitHub.
 - Uploaded ID-card and avatar files still use the app's local private_storage directories. Those files are not moved to Supabase by this database change and need a separate persistent object-storage solution before relying on them long term.
