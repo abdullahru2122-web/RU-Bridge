@@ -1,0 +1,18 @@
+# Supabase PostgreSQL connection for RU Bridge
+
+This branch adds an optional PostgreSQL backend while retaining SQLite for local development and tests.
+
+## Configure Render
+
+1. Open the existing RU Bridge service on Render and choose **Environment**.
+2. Add DATABASE_URL with the PostgreSQL **Session pooler** connection URI from the existing Supabase project. Use the actual database password in the URI; do not add quotes. Store it only in Render's secret environment settings and never commit it.
+3. Save the environment change and redeploy.
+
+On startup, RU Bridge creates its own ru_bridge schema and applies the existing versioned migrations there. It does not delete or alter the existing public.profiles, public.items, public.comments, or public.messages tables.
+
+## Important notes
+
+- Keep DATABASE_URL unset for local SQLite development and existing SQLite tests.
+- PostgreSQL-backed queries use a synchronous compatibility bridge so the current route code does not need a large asynchronous rewrite immediately. This is intended as a low-change migration path for the current single-instance demo; each database call waits for a network round trip and can be slower than a native asynchronous PostgreSQL implementation.
+- Keep SESSION_SECRET, SEED_ADMIN_PASSWORD, and DATABASE_URL private. Never paste their values into chat or commit them to GitHub.
+- Uploaded ID-card and avatar files still use the app's local private_storage directories. Those files are not moved to Supabase by this database change and need a separate persistent object-storage solution before relying on them long term.
