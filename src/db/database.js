@@ -3,12 +3,26 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
+const { createPostgresSyncDatabase } = require('./pg-sync');
 const { migrations } = require('./migrations');
 
 /** Opens the SQLite database and applies pending migrations. Never deletes user data. */
-function openDatabase(dbPath, { log = console.log } = {}) {
+function openDatabase(dbPath, { log = console.log, databaseUrl = process.env.DATABASE_URL || '' } = {}) {
+  if (databaseUrl) {
+    const db = createPostgresSyncDatabase(databaseUrl);
+    db.isPostgres = true;
+    try {
+      runMigrations(db, dbPath, log);
+      return db;
+    } catch (error) {
+      try { db.close(); } catch (_) { /* preserve the original startup error */ }
+      throw error;
+    }
+  }
+
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
+  db.isPostgres = false;
   db.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
   runMigrations(db, dbPath, log);
   return db;
@@ -24,8 +38,13 @@ function appliedVersions(db) {
 }
 
 function hasUserData(db) {
-  const table = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='users'").get();
-  if (!table) return false;
+  if (db.isPostgres) {
+    const table = db.prepare("SELECT to_regclass('ru_bridge.users') AS name").get();
+    if (!table?.name) return false;
+  } else {
+    const table = db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='users'").get();
+    if (!table) return false;
+  }
   return Number(db.prepare('SELECT COUNT(*) AS n FROM users').get().n) > 0;
 }
 
@@ -45,7 +64,7 @@ function runMigrations(db, dbPath, log = () => {}) {
   const done = appliedVersions(db);
   const pending = migrations.filter((m) => !done.has(m.version)).sort((a, b) => a.version - b.version);
   if (!pending.length) return [];
-  if (hasUserData(db)) backupBeforeMigrating(db, dbPath, pending[0].version, log);
+  if (!db.isPostgres && hasUserData(db)) backupBeforeMigrating(db, dbPath, pending[0].version, log);
   const applied = [];
   for (const migration of pending) {
     db.exec('BEGIN IMMEDIATE');
@@ -61,8 +80,10 @@ function runMigrations(db, dbPath, log = () => {}) {
       throw error;
     }
   }
-  const check = db.prepare('PRAGMA foreign_key_check').all();
-  if (check.length) throw new Error(`Database foreign-key check failed after migration: ${JSON.stringify(check.slice(0, 3))}`);
+  if (!db.isPostgres) {
+    const check = db.prepare('PRAGMA foreign_key_check').all();
+    if (check.length) throw new Error(`Database foreign-key check failed after migration: ${JSON.stringify(check.slice(0, 3))}`);
+  }
   return applied;
 }
 
