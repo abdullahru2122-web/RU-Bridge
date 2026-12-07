@@ -60,10 +60,10 @@ module.exports = function registerPublicRoutes(app, { db, auth }) {
       WHERE e.status='approved' AND e.starts_at > ? ORDER BY e.starts_at ASC LIMIT 4`).all(now)
       .map((e) => ({ id: e.id, title: e.title, kind: e.kind, startsAt: e.starts_at, venue: e.venue, official: e.creator_role !== 'student' }));
     // "Popular" = most accepted members plus pending join requests (a simple, explainable rule).
-    const popularProjects = db.prepare(`SELECT t.id,t.title,t.project_area,t.capacity,t.status,
+    const popularProjects = db.prepare(`SELECT * FROM (SELECT t.id,t.title,t.project_area,t.capacity,t.status,t.updated_at,
         (SELECT COUNT(*) FROM team_members m WHERE m.team_id=t.id AND m.status='accepted') AS members,
         (SELECT COUNT(*) FROM team_members m WHERE m.team_id=t.id AND m.status='requested') AS requests
-      FROM teams t WHERE t.review_status='approved' ORDER BY (members + requests) DESC, t.updated_at DESC LIMIT 4`).all()
+      FROM teams t WHERE t.review_status='approved') ranked ORDER BY (members + requests) DESC, updated_at DESC LIMIT 4`).all()
       .map((p) => ({ id: p.id, title: p.title, area: p.project_area, members: Number(p.members), capacity: Number(p.capacity), interest: Number(p.members) + Number(p.requests), status: p.status }));
     // Research areas: project areas and interests of approved projects, plus interests of verified students.
     const counts = new Map();
