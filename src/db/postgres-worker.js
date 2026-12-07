@@ -1,11 +1,23 @@
 'use strict';
 
+const fs = require('node:fs');
 const { parentPort, workerData } = require('node:worker_threads');
 const { Client, types } = require('pg');
 
 types.setTypeParser(20, (value) => Number(value));
 
 let clientPromise = null;
+
+function readSupabaseCa() {
+  const caPath = process.env.SUPABASE_CA_CERT_PATH || '/etc/secrets/supabase-prod-ca.crt';
+  try {
+    return fs.readFileSync(caPath, 'utf8');
+  } catch (_) {
+    throw new Error(
+      'Supabase root CA certificate not found. Add the certificate downloaded from Supabase Database Settings > SSL Configuration as a Render Secret File at /etc/secrets/supabase-prod-ca.crt, or set SUPABASE_CA_CERT_PATH to its file path.'
+    );
+  }
+}
 
 async function getClient() {
   if (!clientPromise) {
@@ -14,7 +26,10 @@ async function getClient() {
         connectionString: workerData.connectionString,
         connectionTimeoutMillis: 15000,
         application_name: 'ru-bridge',
-        ssl: true
+        ssl: {
+          ca: readSupabaseCa(),
+          rejectUnauthorized: true
+        }
       });
       await client.connect();
       await client.query('CREATE SCHEMA IF NOT EXISTS ru_bridge');
@@ -58,7 +73,7 @@ parentPort.on('message', async (message) => {
       const client = await getClient();
       if (message.operation === 'exec') {
         const statements = String(message.sql || '').split(';').map((part) => part.trim()).filter(Boolean);
-        if (!statements.length || !statements.every((part) => /^PRAGMA\b/i.test(part))) {
+        if (!statements.length || !statements.every((part) => /^PRAGMA\\b/i.test(part))) {
           await client.query(message.sql);
         }
       } else {
