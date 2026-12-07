@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const path = require('node:path');
 const { parentPort, workerData } = require('node:worker_threads');
 const { Client, types } = require('pg');
 
@@ -9,12 +10,15 @@ types.setTypeParser(20, (value) => Number(value));
 let clientPromise = null;
 
 function readSupabaseCa() {
-  const caPath = process.env.SUPABASE_CA_CERT_PATH || '/etc/secrets/supabase-prod-ca.crt';
+  // The Supabase Root 2021 CA is a public certificate bundled with the app.
+  // Override this path only when using a different CA certificate.
+  const caPath = process.env.SUPABASE_CA_CERT_PATH ||
+    path.join(__dirname, 'certs', 'prod-ca-2021.crt');
   try {
     return fs.readFileSync(caPath, 'utf8');
   } catch (_) {
     throw new Error(
-      'Supabase root CA certificate not found. Add the certificate downloaded from Supabase Database Settings > SSL Configuration as a Render Secret File at /etc/secrets/supabase-prod-ca.crt, or set SUPABASE_CA_CERT_PATH to its file path.'
+      'Supabase root CA certificate could not be read. Check src/db/certs/prod-ca-2021.crt or set SUPABASE_CA_CERT_PATH to a valid certificate file.'
     );
   }
 }
