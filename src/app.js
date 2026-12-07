@@ -51,7 +51,7 @@ function createSessionStore(db) {
 function createApp(config, { log = console.log } = {}) {
   fs.mkdirSync(config.privateIdDir, { recursive: true });
   fs.mkdirSync(config.avatarDir, { recursive: true });
-  const db = openDatabase(config.dbPath, { log });
+  const db = openDatabase(config.dbPath, { log, databaseUrl: config.databaseUrl });
   db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(Date.now());
 
   const services = createServices(db, config);
