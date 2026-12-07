@@ -15,10 +15,10 @@ const { HttpError } = require('./lib/helpers');
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 const SESSION_MAX_AGE = 4 * 60 * 60 * 1000; // 4 hours, extended while the user is active
 
-/** Stores sessions in SQLite so an ordinary restart does not sign everyone out. */
+/** Stores sessions in the configured database so an ordinary restart does not sign everyone out. */
 function createSessionStore(db) {
   const expiry = (sess) => (sess?.cookie?.expires ? new Date(sess.cookie.expires).getTime() : Date.now() + SESSION_MAX_AGE);
-  class SQLiteSessionStore extends session.Store {
+  class DatabaseSessionStore extends session.Store {
     get(sid, callback) {
       try {
         const row = db.prepare('SELECT session_data, expires_at FROM sessions WHERE sid = ?').get(sid);
@@ -45,7 +45,7 @@ function createSessionStore(db) {
       try { db.prepare('UPDATE sessions SET expires_at = ? WHERE sid = ?').run(expiry(sess), sid); callback(null); } catch (error) { callback(error); }
     }
   }
-  return new SQLiteSessionStore();
+  return new DatabaseSessionStore();
 }
 
 function createApp(config, { log = console.log } = {}) {
