@@ -418,6 +418,7 @@
       ${p.body && p.body !== p.title ? `<p class="card-text clamp">${esc(p.body)}</p>` : ''}
       <div class="card-foot">${official ? `<span class="role-badge">${icon('shield', 13)} RU Bridge Admin</span>` : `${avatar(p.authorName, 26, p.authorAvatarUrl)}<span><b>${esc(p.authorName)}</b>${who ? ` · ${who}` : ''}</span>`}
         <span class="post-actions"><button class="ghost small" type="button" data-act="open-post" data-id="${esc(p.id)}">${icon('chat', 14)} ${p.commentCount} · Read</button>
+        ${own || pending || official ? '' : `<a class="btn primary small" href="#/messages/${esc(p.authorId)}">${icon('chat', 14)} Message</a>`}
         ${own || pending ? '' : `<button class="quiet small" type="button" data-act="report-post" data-id="${esc(p.id)}" aria-label="Report post">${icon('flag', 14)} Report</button>`}</span></div>
     </article>`;
   }
@@ -583,12 +584,12 @@
         <div class="card-actions"><button class="quiet small" type="button" data-act="answer-collab" data-id="${esc(r.id)}" data-status="cancelled">Withdraw</button></div></div></div>`).join('')}
       </div></section>` : '';
     const list = conv.conversations;
-    content.innerHTML = `<div class="page-head"><div><h1>Messages</h1><p>Message students who accepted your collaboration request or share a team with you.</p></div><div class="actions"><a class="btn ghost" href="#/match">${icon('compass', 15)} Find partners</a></div></div>
+    content.innerHTML = `<div class="page-head"><div><h1>Messages</h1><p>Message students who accepted your collaboration request, share a team with you, or wrote a post you replied to.</p></div><div class="actions"><a class="btn ghost" href="#/match">${icon('compass', 15)} Find partners</a></div></div>
       ${requestsHtml}
-      ${list.length ? `<div class="chat ${withId ? 'thread-open' : ''}" id="chat"><div class="chat-list" role="list">${list.map((c) => `<a class="btn chat-item" role="listitem" href="#/messages/${esc(c.userId)}" ${c.userId === withId ? 'aria-current="true"' : ''}>${avatar(c.fullName, 36, c.avatarUrl)}<span class="txt"><b>${esc(c.fullName)}</b><small>${c.lastMessage ? `${c.lastMessage.mine ? 'You: ' : ''}${esc(c.lastMessage.body)}` : esc(c.department)}</small></span>${c.unread ? `<span class="badge">${c.unread}</span>` : ''}</a>`).join('')}</div>
+      ${list.length || withId ? `<div class="chat ${withId ? 'thread-open' : ''}" id="chat"><div class="chat-list" role="list">${list.map((c) => `<a class="btn chat-item" role="listitem" href="#/messages/${esc(c.userId)}" ${c.userId === withId ? 'aria-current="true"' : ''}>${avatar(c.fullName, 36, c.avatarUrl)}<span class="txt"><b>${esc(c.fullName)}</b><small>${c.lastMessage ? `${c.lastMessage.mine ? 'You: ' : ''}${esc(c.lastMessage.body)}` : esc(c.department)}</small></span>${c.unread ? `<span class="badge">${c.unread}</span>` : ''}</a>`).join('')}</div>
         <div class="chat-thread" id="thread">${withId ? RB.skeleton(2) : `<div class="empty" style="margin:auto;border:0">${icon('chat', 30)}<b>Select a conversation</b></div>`}</div></div>`
         : RB.empty('chat', 'No conversations yet', 'Send a collaboration request from Partner Match. Once accepted, you can message each other. Team members can also message each other.', '<a class="btn primary" href="#/match">Find research partners</a>')}`;
-    if (withId && list.length) await openThread(withId);
+    if (withId) await openThread(withId);
   };
   async function openThread(userId) {
     const thread = $('#thread');

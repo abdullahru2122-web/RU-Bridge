@@ -4,8 +4,9 @@ const { asString, nowIso, makeId, avatarUrl, HttpError } = require('../lib/helpe
 
 /*
  * Collaboration requests and direct messages.
- * Students can message each other only after a collaboration request is accepted,
- * or when they are accepted members of the same project team. This prevents unsolicited messages.
+ * Verified students can message each other after a collaboration request is accepted, when they are
+ * accepted members of the same project team, or when one writes to the author of a published post.
+ * Once a conversation exists, either side can reply.
  */
 const DECLINE_COOLDOWN_DAYS = 7;
 
@@ -20,8 +21,12 @@ module.exports = function registerMessageRoutes(app, { db, services, auth }) {
     const connected = db.prepare(`SELECT 1 FROM collaboration_requests WHERE status='accepted'
       AND ((requester_id=? AND recipient_id=?) OR (requester_id=? AND recipient_id=?))`).get(a, b, b, a);
     if (connected) return true;
-    return Boolean(db.prepare(`SELECT 1 FROM team_members m1 JOIN team_members m2 ON m1.team_id=m2.team_id
-      WHERE m1.user_id=? AND m2.user_id=? AND m1.status='accepted' AND m2.status='accepted' LIMIT 1`).get(a, b));
+    if (db.prepare(`SELECT 1 FROM team_members m1 JOIN team_members m2 ON m1.team_id=m2.team_id
+      WHERE m1.user_id=? AND m2.user_id=? AND m1.status='accepted' AND m2.status='accepted' LIMIT 1`).get(a, b)) return true;
+    // A verified student may message the author of a published student post ("Message" on a post).
+    if (db.prepare(`SELECT 1 FROM posts WHERE author_id=? AND author_role='student' AND status='approved' LIMIT 1`).get(b)) return true;
+    // Once a conversation exists, either side may reply.
+    return Boolean(db.prepare(`SELECT 1 FROM messages WHERE (sender_id=? AND recipient_id=?) OR (sender_id=? AND recipient_id=?) LIMIT 1`).get(a, b, b, a));
   }
 
   /* ---------- collaboration requests ---------- */
@@ -83,6 +88,7 @@ module.exports = function registerMessageRoutes(app, { db, services, auth }) {
       SELECT u.id, u.full_name, u.department, u.avatar_filename, u.avatar_updated_at FROM users u WHERE u.status='approved' AND u.role='student' AND u.id != @me AND (
         EXISTS(SELECT 1 FROM collaboration_requests c WHERE c.status='accepted' AND ((c.requester_id=@me AND c.recipient_id=u.id) OR (c.requester_id=u.id AND c.recipient_id=@me)))
         OR EXISTS(SELECT 1 FROM team_members m1 JOIN team_members m2 ON m1.team_id=m2.team_id WHERE m1.user_id=@me AND m2.user_id=u.id AND m1.status='accepted' AND m2.status='accepted')
+        OR EXISTS(SELECT 1 FROM messages x WHERE (x.sender_id=@me AND x.recipient_id=u.id) OR (x.sender_id=u.id AND x.recipient_id=@me))
       ) LIMIT 300`).all({ me });
     const last = db.prepare(`SELECT body, created_at, sender_id FROM messages WHERE (sender_id=@me AND recipient_id=@other) OR (sender_id=@other AND recipient_id=@me)
       ORDER BY created_at DESC LIMIT 1`);
@@ -100,7 +106,7 @@ module.exports = function registerMessageRoutes(app, { db, services, auth }) {
 
   app.get('/api/messages/:userId', requireStudent, (req, res) => {
     const other = approvedStudent(req.params.userId);
-    if (!other || !canMessage(req.user.id, other.id)) return res.status(403).json({ error: 'You can message a student after they accept your collaboration request or join your team.', code: 'FORBIDDEN' });
+    if (!other || !canMessage(req.user.id, other.id)) return res.status(403).json({ error: 'You can message a student after they accept your collaboration request, share a team with you, or publish a post.', code: 'FORBIDDEN' });
     const rows = db.prepare(`SELECT * FROM (SELECT * FROM messages WHERE (sender_id=@me AND recipient_id=@other) OR (sender_id=@other AND recipient_id=@me)
       ORDER BY created_at DESC LIMIT 200) ORDER BY created_at ASC`).all({ me: req.user.id, other: other.id });
     db.prepare('UPDATE messages SET read_at=? WHERE sender_id=? AND recipient_id=? AND read_at IS NULL').run(nowIso(), other.id, req.user.id);
@@ -112,7 +118,7 @@ module.exports = function registerMessageRoutes(app, { db, services, auth }) {
 
   app.post('/api/messages/:userId', requireStudent, (req, res) => {
     const other = approvedStudent(req.params.userId);
-    if (!other || !canMessage(req.user.id, other.id)) throw new HttpError(403, 'You can message a student after they accept your collaboration request or join your team.', 'FORBIDDEN');
+    if (!other || !canMessage(req.user.id, other.id)) throw new HttpError(403, 'You can message a student after they accept your collaboration request, share a team with you, or publish a post.', 'FORBIDDEN');
     const body = asString(req.body.body);
     if (body.length < 1 || body.length > 2000) return res.status(400).json({ error: 'Message must be 1–2,000 characters.', code: 'VALIDATION' });
     const recent = Number(db.prepare('SELECT COUNT(*) AS n FROM messages WHERE sender_id=? AND created_at > ?').get(req.user.id, new Date(Date.now() - 60 * 1000).toISOString()).n);
