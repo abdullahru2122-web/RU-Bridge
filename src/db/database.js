@@ -13,6 +13,8 @@ function openDatabase(dbPath, { log = console.log, databaseUrl = process.env.DAT
     db.isPostgres = true;
     try {
       runMigrations(db, dbPath, log);
+      // Preserve SQLite's case-insensitive email uniqueness in PostgreSQL.
+      db.exec('CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_lower ON users (LOWER(email))');
       return db;
     } catch (error) {
       try { db.close(); } catch (_) { /* preserve the original startup error */ }
