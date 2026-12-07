@@ -3,6 +3,7 @@ name: Verify Supabase database branch
 on:
   push:
     branches:
+      - main
       - fix/supabase-persistent-database
   pull_request:
     branches:
