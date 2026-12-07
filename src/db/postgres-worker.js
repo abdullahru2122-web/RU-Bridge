@@ -13,7 +13,8 @@ async function getClient() {
       const client = new Client({
         connectionString: workerData.connectionString,
         connectionTimeoutMillis: 15000,
-        application_name: 'ru-bridge'
+        application_name: 'ru-bridge',
+        ssl: true
       });
       await client.connect();
       await client.query('CREATE SCHEMA IF NOT EXISTS ru_bridge');
