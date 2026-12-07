@@ -1,0 +1,28 @@
+{
+  "name": "ru-bridge",
+  "version": "4.0.0",
+  "private": true,
+  "description": "RU Bridge — research partner matching and campus collaboration platform for University of Rajshahi students (Node.js, Express, SQLite).",
+  "main": "server.js",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node scripts/check-syntax.js",
+    "test": "node --test --test-timeout=180000 test/*.test.js",
+    "demo-data": "node scripts/demo-data.js",
+    "reset-admin-password": "node scripts/reset-admin-password.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2"
+  }
+}

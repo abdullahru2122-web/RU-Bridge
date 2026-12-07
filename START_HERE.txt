@@ -1,0 +1,89 @@
+RU BRIDGE 4.0 — প্রথমবার চালানোর নির্দেশনা / First-run guide (Windows, VS Code, PowerShell)
+==========================================================================================
+
+যা লাগবে / You need
+  • Node.js 22 LTS (22.13 বা নতুন) অথবা Node.js 24 LTS — https://nodejs.org
+  • ইন্টারনেট সংযোগ (শুধু প্রথমবার npm install-এর জন্য)
+  • VS Code
+
+1) ZIP extract করুন। VS Code-এ File > Open Folder দিয়ে "RU_Bridge" ফোল্ডারটি খুলুন
+   (যে ফোল্ডারে package.json আছে)।
+
+2) Terminal > New Terminal খুলুন (PowerShell)। Node-এর version দেখুন:
+
+       node -v
+
+   v22.13.0 বা তার বেশি (অথবা v24.x) দেখাতে হবে।
+
+3) প্রথমবার একবার চালান (Admin password হবে 123456):
+
+       npm run setup -- --admin-password 123456
+       npm install
+
+   • "npm run setup" একটি গোপন .env ফাইল তৈরি করে। Admin email: admin@example.com
+   • "-- --admin-password 123456" না দিলে একটি random ছয় অঙ্কের password তৈরি হয়ে টার্মিনালে দেখাবে।
+   • Email বদলাতে চাইলে প্রথম "npm start" এর আগেই .env ফাইলে SEED_ADMIN_EMAIL বদলান।
+   • আগে থেকে .env থাকলে setup সেটা বদলায় না। তখন password বদলাতে নিচের "ADMIN PASSWORD বদলানো" দেখুন।
+
+   PowerShell যদি বলে "running scripts is disabled", একবার চালান:
+       Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   (অথবা npm এর বদলে npm.cmd লিখুন, যেমন: npm.cmd install)
+
+4) পরীক্ষা, ডেমো ডাটা ও চালানো:
+
+       npm test
+       npm run demo-data
+       npm start
+
+   Browser-এ খুলুন:  http://localhost:3000
+   Terminal খোলা রাখুন। বন্ধ করতে Terminal-এ Ctrl + C।
+   "ExperimentalWarning: SQLite" লেখা দেখা গেলে সেটা স্বাভাবিক।
+   npm test-এ কয়েক মিনিট লাগতে পারে (ডেমো ডাটার পরীক্ষাসহ)।
+
+ADMIN হিসেবে ঢোকা
+   Landing page > Sign in > "Admin" ট্যাব।
+   Email: admin@example.com     Password: 123456 (বা setup-এ যেটা দেখিয়েছিল)
+   আরও Admin লাগলে: Admin workspace > "Admins & roles" > "Add Admin"।
+   Role: Super Admin (সব কিছু), Verification Admin (ছাত্র যাচাই), Content Moderator (পোস্ট/রিপোর্ট)।
+
+ADMIN PASSWORD বদলানো / ভুলে গেলে
+   1) Server বন্ধ করুন (Ctrl + C)
+   2) npm run reset-admin-password -- --password 123456
+      (অন্য Admin-এর জন্য:  npm run reset-admin-password -- --password 654321 someone@example.com)
+      "--password" না দিলে random ছয় অঙ্কের password দেখাবে।
+   3) আবার npm start
+   এই কমান্ড suspended account-কে আবার চালু করে না।
+   ছয় অঙ্কের Admin password শুধু নিজের কম্পিউটারে (local development) চলে। .env-এ
+   ALLOW_SIX_DIGIT_ADMIN_PASSWORD=false দিলে, বা NODE_ENV=production হলে, 12+ অক্ষরের password লাগবে।
+
+ডেমো ছাত্রদের দিয়ে পরীক্ষা
+   "npm run demo-data" ৮৮ জন কাল্পনিক ছাত্র, তাদের প্রজেক্ট, পোস্ট, কমেন্ট, ক্লাব, ইভেন্ট ও মেসেজ যোগ করে।
+   আবার চালালে কিছুই ডুপ্লিকেট হয় না। Server চালু থাকলেও চালানো যায়।
+   লগইন: Email  username@ru.com      Password  1234#username
+          উদাহরণ: tanjilaahm73@ru.com  /  1234#tanjilaahm73
+   সব ডেমো email দেখতে:       npm run demo-data -- --list
+   সব ডেমো ডাটা মুছতে:        npm run demo-data -- --remove   (আসল ছাত্রদের কিছু মোছে না)
+   Admin > Student accounts > "Demo accounts only" ফিল্টারে ডেমো অ্যাকাউন্টগুলো আলাদা দেখা যায়।
+   ছাত্ররা কেউ "Demo" লেবেল দেখে না; শুধু Admin দেখে।
+   কেউ ডেমো password বদলে ফেললে Super Admin প্রোফাইল থেকে "Reset demo password" দিতে পারবে।
+
+নতুন রেজিস্ট্রেশন (Pending) পরীক্ষা
+   Get started > Sign up — ID card ছবি (JPG/PNG/WebP, ৫ MB পর্যন্ত) দিয়ে রেজিস্টার করুন।
+   রেজিস্টার করার সাথে সাথেই লগইন হয়ে যাবে। Home ও Campus Community পড়া যাবে, কিন্তু পোস্ট,
+   কমেন্ট, মেসেজ, প্রোফাইল, প্রজেক্ট ইত্যাদি লক থাকবে (হলুদ ব্যানার দেখাবে)।
+   অন্য browser/ট্যাবে Admin হিসেবে "Student verification" থেকে Approve করুন। ৩০ সেকেন্ডের মধ্যে
+   ছাত্রের সব ফিচার নিজে থেকেই খুলে যাবে — আবার লগইন লাগবে না।
+
+পুরনো V3 বা V2.1 database থেকে আপগ্রেড
+   আগের data/ru_bridge.sqlite, private_storage/ ফোল্ডার এবং .env এই প্রজেক্টের একই জায়গায় কপি করুন।
+   npm start দিলে database নিজে থেকেই আপগ্রেড হবে (migration 7), আগে data/backups/-এ একটি কপি সেভ হবে।
+   কোনো ডাটা মুছে যায় না। পুরনো .env-এ ALLOW_SIX_DIGIT_ADMIN_PASSWORD না থাকলেও local-এ এটি চালু ধরা হয়।
+
+একদম নতুন করে শুরু করতে
+   Server বন্ধ করে data/ru_bridge.sqlite* ফাইলগুলো, private_storage/id_cards ও private_storage/avatars-এর
+   ছবি এবং .env মুছুন, তারপর আবার npm run setup -- --admin-password 123456।
+
+গুরুত্বপূর্ণ
+   • .env, data/ ফোল্ডারের database এবং private_storage/-এর ছবি কখনো GitHub বা ZIP-এ দেবেন না।
+   • ছয় অঙ্কের Admin password ও ডেমো অ্যাকাউন্ট শুধু local/demo ব্যবহারের জন্য। Public hosting-এ
+     NODE_ENV=production দিলে এগুলো নিজে থেকেই বন্ধ হয়ে যায়। README.md-এর "Before public hosting" দেখুন।

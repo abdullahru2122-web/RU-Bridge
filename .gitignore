@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+/data/*
+!/data/.gitkeep
+/private_storage/**
+!/private_storage/
+!/private_storage/id_cards/
+!/private_storage/id_cards/.gitkeep
+!/private_storage/avatars/
+!/private_storage/avatars/.gitkeep
+coverage/
+*.log
+.DS_Store
+Thumbs.db

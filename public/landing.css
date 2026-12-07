@@ -1,0 +1,311 @@
+/* RU Bridge — public landing and sign-in screens.
+   Visual baseline: the approved "Before Login" design. Styles are scoped to #ruBeforeLogin. */
+#ruBeforeLogin{--ru-auth-photo:url("assets/campus/auth-background-sunset.webp");
+  --blue:#2f80b9;--blue-dark:#205c89;--blue-strong:#1769a6;--blue-soft:#eaf5fc;
+  --gold:#d6aa36;--gold-soft:#fff7dc;--red:#b93b47;--red-soft:#fff0f1;
+  --ink:#173247;--muted:#5d7281;--line:#dce8f0;--white:#fff;--bg:#f8fbfd;
+  --shadow:0 24px 70px rgba(27,74,104,.14);--radius:26px;
+}
+#ruBeforeLogin *{box-sizing:border-box}
+#ruBeforeLogin{scroll-behavior:smooth;scroll-padding-top:90px}
+#ruBeforeLogin{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#ruBeforeLogin button, #ruBeforeLogin input, #ruBeforeLogin select{font:inherit}
+#ruBeforeLogin button, #ruBeforeLogin a{-webkit-tap-highlight-color:transparent}
+#ruBeforeLogin a{color:inherit;text-decoration:none}
+#ruBeforeLogin button{cursor:pointer}
+#ruBeforeLogin [hidden]{display:none!important}
+#ruBeforeLogin .page{min-height:100vh}
+#ruBeforeLogin .topbar{height:86px;display:flex;align-items:center;justify-content:space-between;gap:24px;width:min(1390px,calc(100% - 64px));margin:auto}
+#ruBeforeLogin .brand{display:inline-flex;align-items:center;gap:12px;min-width:max-content}
+#ruBeforeLogin .brand-mark{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:#fff;border:1px solid #d8e8f4;box-shadow:0 6px 18px rgba(25,86,128,.10);color:var(--blue-dark);font-weight:900;letter-spacing:-1.2px;font-size:18px;overflow:hidden}
+#ruBeforeLogin .brand-mark:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--blue) 0 53%,var(--gold) 53% 77%,var(--red) 77%)}
+#ruBeforeLogin .brand-name{display:block;font-weight:850;font-size:20px;letter-spacing:-.6px;line-height:1.05}
+#ruBeforeLogin .brand-sub{display:block;font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:.12px}
+#ruBeforeLogin .nav{display:flex;align-items:center;gap:29px;margin-left:auto}
+#ruBeforeLogin .nav a{font-weight:650;font-size:13px;color:#466175;transition:color .2s}
+#ruBeforeLogin .nav a:hover{color:var(--blue-strong)}
+#ruBeforeLogin .nav-actions{display:flex;align-items:center;gap:10px}
+#ruBeforeLogin .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:12px;padding:13px 19px;font-size:13px;font-weight:800;transition:transform .18s,box-shadow .18s,background .18s;border:1px solid transparent}
+#ruBeforeLogin .btn:hover{transform:translateY(-1px)}
+#ruBeforeLogin .btn-primary{background:var(--blue);color:#fff;box-shadow:0 9px 20px rgba(47,128,185,.22)}
+#ruBeforeLogin .btn-primary:hover{background:var(--blue-dark);box-shadow:0 12px 24px rgba(47,128,185,.28)}
+#ruBeforeLogin .btn-outline{background:#fff;border-color:#cbdfea;color:var(--blue-dark)}
+#ruBeforeLogin .btn-outline:hover{background:var(--blue-soft)}
+#ruBeforeLogin .btn-gold{background:var(--gold);color:#253b4b;box-shadow:0 9px 20px rgba(214,170,54,.24)}
+#ruBeforeLogin .btn-gold:hover{background:#e0b743}
+#ruBeforeLogin .icon-arrow{font-size:17px;line-height:0}
+#ruBeforeLogin .hero-wrap{position:relative;overflow:hidden;background:linear-gradient(180deg,#f0f8fd 0%,#f8fbfd 100%);border-top:1px solid #edf5fa;border-bottom:1px solid #eaf1f6}
+#ruBeforeLogin .hero-wrap:before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;right:-180px;top:-230px;background:rgba(214,170,54,.11);pointer-events:none}
+#ruBeforeLogin .hero{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(440px,.98fr);align-items:center;gap:clamp(38px,6vw,88px);width:min(1280px,calc(100% - 64px));margin:auto;padding:56px 0 68px;min-height:570px}
+#ruBeforeLogin .hero-copy{position:relative;z-index:1;max-width:620px}
+#ruBeforeLogin .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border-radius:999px;background:#fff;border:1px solid #d6e8f4;color:var(--blue-dark);font-size:10px;font-weight:900;letter-spacing:1.15px;text-transform:uppercase;box-shadow:0 4px 14px rgba(39,99,139,.04)}
+#ruBeforeLogin .eyebrow-dot{width:7px;height:7px;background:var(--red);border-radius:50%;box-shadow:0 0 0 4px rgba(185,59,71,.10)}
+#ruBeforeLogin .hero h1{font-size:clamp(42px,5.15vw,70px);line-height:1.04;letter-spacing:-2.8px;margin:23px 0 20px;max-width:700px;color:#15344b}
+#ruBeforeLogin .hero h1 .blue{color:var(--blue-strong)}
+#ruBeforeLogin .hero h1 .gold{position:relative;white-space:nowrap}
+#ruBeforeLogin .hero h1 .gold:after{content:"";position:absolute;left:0;bottom:-5px;height:6px;width:100%;border-radius:8px;background:var(--gold);opacity:.85;transform:rotate(-1.2deg)}
+#ruBeforeLogin .hero-description{font-size:15px;line-height:1.9;max-width:555px;color:#5d7485;margin:0}
+#ruBeforeLogin .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:29px}
+#ruBeforeLogin .trust-points{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:27px}
+#ruBeforeLogin .trust-point{display:flex;align-items:center;gap:8px;font-size:11px;color:#4d687a;font-weight:750}
+#ruBeforeLogin .check{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#e2f1fb;color:var(--blue-dark);font-size:12px;font-weight:900}
+#ruBeforeLogin .hero-visual{position:relative;min-width:0;padding:0 0 18px 18px}
+#ruBeforeLogin .hero-photo-frame{position:relative;overflow:hidden;aspect-ratio:1.08/1;min-height:370px;border-radius:30px 30px 30px 90px;background:#d8e9f5;border:7px solid #fff;box-shadow:var(--shadow);isolation:isolate}
+#ruBeforeLogin .hero-photo-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,54,76,0) 49%,rgba(16,54,79,.26) 100%);pointer-events:none}
+#ruBeforeLogin .hero-photo{height:100%;width:100%;display:block;object-fit:cover;object-position:center;transform:scale(1.01)}
+#ruBeforeLogin .photo-label{position:absolute;z-index:1;left:22px;bottom:20px;padding:10px 13px;background:rgba(255,255,255,.93);border:1px solid rgba(255,255,255,.75);border-radius:12px;box-shadow:0 8px 30px rgba(19,47,67,.16);font-size:10px;font-weight:850;letter-spacing:.4px;color:var(--blue-dark)}
+#ruBeforeLogin .photo-label span{color:var(--red);margin-right:7px}
+#ruBeforeLogin .floating-card{position:absolute;z-index:2;left:-4px;bottom:0;width:min(258px,68%);padding:17px 18px;background:#fff;border:1px solid #e2edf4;border-radius:18px;box-shadow:0 18px 42px rgba(18,67,102,.18)}
+#ruBeforeLogin .floating-top{display:flex;align-items:center;gap:10px}
+#ruBeforeLogin .floating-symbol{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:var(--gold-soft);color:#8f6b13;font-size:19px}
+#ruBeforeLogin .floating-card strong{display:block;font-size:12px;line-height:1.35}
+#ruBeforeLogin .floating-card small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+#ruBeforeLogin .floating-rule{height:1px;background:#edf2f5;margin:13px 0 10px}
+#ruBeforeLogin .floating-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;color:var(--muted)}
+#ruBeforeLogin .avatar-stack{display:flex;align-items:center;padding-left:2px}
+#ruBeforeLogin .avatar{display:grid;place-items:center;width:25px;height:25px;margin-left:-4px;border:2px solid #fff;border-radius:50%;background:#d9ebf7;color:#245d83;font-size:8px;font-weight:900}
+#ruBeforeLogin .avatar:nth-child(2){background:#ffedbb;color:#805e13}#ruBeforeLogin .avatar:nth-child(3){background:#f9dfe2;color:#a02e3b}#ruBeforeLogin .avatar:nth-child(4){background:#dce7ef;color:#34576b}
+#ruBeforeLogin .section{width:min(1280px,calc(100% - 64px));margin:auto;padding:72px 0}
+#ruBeforeLogin .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:27px}
+#ruBeforeLogin .section-kicker{color:var(--blue-strong);font-size:10px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+#ruBeforeLogin .section h2{font-size:clamp(28px,3.1vw,40px);line-height:1.12;letter-spacing:-1.25px;margin:10px 0 9px;color:#19394f}
+#ruBeforeLogin .section-head p{font-size:13px;color:var(--muted);line-height:1.7;margin:0;max-width:590px}
+#ruBeforeLogin .text-link{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--blue-strong);font-weight:850;font-size:12px;padding:10px 0;white-space:nowrap}
+#ruBeforeLogin .idea-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#ruBeforeLogin .idea-card{position:relative;text-align:left;display:flex;flex-direction:column;min-height:255px;width:100%;border:1px solid #dfebf2;border-radius:21px;background:#fff;padding:22px 22px 20px;box-shadow:0 8px 24px rgba(28,74,103,.045);color:inherit;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+#ruBeforeLogin .idea-card:before{content:"";height:4px;position:absolute;left:0;right:0;top:0;background:linear-gradient(90deg,var(--blue),#8ec5e7 64%,var(--gold))}
+#ruBeforeLogin .idea-card:hover{transform:translateY(-4px);border-color:#a8cee5;box-shadow:0 18px 35px rgba(28,74,103,.10)}
+#ruBeforeLogin .idea-card:focus-visible, #ruBeforeLogin .btn:focus-visible, #ruBeforeLogin a:focus-visible, #ruBeforeLogin button:focus-visible, #ruBeforeLogin input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#ruBeforeLogin .card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:21px}
+#ruBeforeLogin .card-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;background:var(--blue-soft);color:var(--blue-dark);font-size:22px}
+#ruBeforeLogin .card-tag{font-size:9px;font-weight:900;letter-spacing:.8px;color:#668092;background:#f3f8fb;border-radius:7px;padding:7px 8px}
+#ruBeforeLogin .card-arrow{margin-left:auto;color:var(--blue-strong);font-size:19px}
+#ruBeforeLogin .card-category{font-size:10px;color:var(--red);font-weight:900;letter-spacing:.65px;text-transform:uppercase}
+#ruBeforeLogin .idea-card h3{font-size:18px;letter-spacing:-.35px;line-height:1.33;margin:9px 0 9px;color:#1c3c52}
+#ruBeforeLogin .idea-card p{font-size:12px;line-height:1.75;color:#617888;margin:0 0 20px}
+#ruBeforeLogin .card-foot{margin-top:auto;border-top:1px solid #edf2f5;padding-top:14px;display:flex;align-items:center;gap:9px;color:#587083;font-size:10px;font-weight:700}
+#ruBeforeLogin .card-mini{display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;background:var(--gold-soft);color:#886817;font-size:9px;font-weight:900}
+
+#ruBeforeLogin .footer{width:min(1280px,calc(100% - 64px));margin:auto;padding:25px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#708697;font-size:10px}
+#ruBeforeLogin .footer strong{color:#385a70}
+/* second, separate sign-in screen */
+#ruBeforeLogin .auth-page{min-height:100vh;background:#f5f9fc;display:grid;grid-template-columns:minmax(0,1fr) minmax(430px,.85fr)}
+#ruBeforeLogin .auth-photo-panel{min-height:100vh;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:30px clamp(24px,5vw,72px);overflow:hidden;color:#fff;background:#174460}
+#ruBeforeLogin .auth-photo-panel:before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(140deg,rgba(12,48,70,.76),rgba(22,68,95,.52) 52%,rgba(12,42,64,.76)),var(--ru-auth-photo);background-size:cover;background-position:center}
+#ruBeforeLogin .auth-photo-panel:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(9,44,66,.16),transparent 40%,rgba(9,44,66,.22))}
+#ruBeforeLogin .auth-brand{display:flex;align-items:center;gap:12px}
+#ruBeforeLogin .auth-brand .brand-mark{box-shadow:none;border:1px solid rgba(255,255,255,.65)}
+#ruBeforeLogin .auth-brand .brand-name{color:#fff}#ruBeforeLogin .auth-brand .brand-sub{color:rgba(255,255,255,.78)}
+#ruBeforeLogin .back-link{display:inline-flex;align-items:center;gap:9px;width:max-content;border:1px solid rgba(255,255,255,.38);border-radius:10px;background:rgba(255,255,255,.10);padding:10px 13px;color:#fff;font-size:11px;font-weight:750;backdrop-filter:blur(8px)}
+#ruBeforeLogin .back-link:hover{background:rgba(255,255,255,.2)}
+#ruBeforeLogin .auth-photo-copy{max-width:600px;margin:70px 0}
+#ruBeforeLogin .auth-kicker{display:inline-flex;align-items:center;gap:8px;color:#ffe9a3;font-size:10px;font-weight:900;letter-spacing:1.25px;text-transform:uppercase}
+#ruBeforeLogin .auth-photo-copy h1{font-size:clamp(37px,4.5vw,61px);line-height:1.07;letter-spacing:-2px;margin:18px 0 17px;color:#fff}
+#ruBeforeLogin .auth-photo-copy h1 em{font-style:normal;color:#ffe09a}
+#ruBeforeLogin .auth-photo-copy p{font-size:14px;line-height:1.85;max-width:490px;color:rgba(255,255,255,.84);margin:0}
+#ruBeforeLogin .auth-perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+#ruBeforeLogin .auth-perks span{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.10);border-radius:999px;padding:9px 11px;font-size:10px;color:#fff;font-weight:700;backdrop-filter:blur(7px)}
+#ruBeforeLogin .auth-photo-footer{display:flex;justify-content:space-between;gap:12px;color:rgba(255,255,255,.72);font-size:10px}
+#ruBeforeLogin .auth-side{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:38px clamp(20px,4vw,64px);background:linear-gradient(150deg,#fff 0%,#f6fbfe 100%)}
+#ruBeforeLogin .auth-box{width:min(100%,460px)}
+#ruBeforeLogin .mobile-back{display:inline-flex;align-items:center;gap:8px;color:var(--blue-dark);font-size:12px;font-weight:850;margin:0 0 24px;padding:10px 13px;border:1px solid #cbdfea;border-radius:11px;background:rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(27,74,104,.06);transition:background .18s,border-color .18s,transform .18s}#ruBeforeLogin .mobile-back:hover{background:var(--blue-soft);border-color:#a8cee5;transform:translateX(-2px)}#ruBeforeLogin .mobile-back:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#ruBeforeLogin .auth-intro{margin-bottom:23px}
+#ruBeforeLogin .auth-intro .auth-mini-label{color:var(--red);font-size:10px;letter-spacing:1px;font-weight:900;text-transform:uppercase}
+#ruBeforeLogin .auth-intro h2{font-size:33px;letter-spacing:-1.2px;line-height:1.1;margin:10px 0;color:#17374d}
+#ruBeforeLogin .auth-intro p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+#ruBeforeLogin .auth-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#edf5fa;padding:5px;border-radius:13px;gap:4px;margin-bottom:22px}
+#ruBeforeLogin .auth-tab{border:0;border-radius:9px;background:transparent;color:#668091;padding:12px 6px;font-size:11px;font-weight:850}
+#ruBeforeLogin .auth-tab.active{background:#fff;color:var(--blue-dark);box-shadow:0 3px 10px rgba(27,74,104,.09);outline:1px solid #e0ebf2}
+#ruBeforeLogin .auth-form{display:flex;flex-direction:column;gap:14px}
+#ruBeforeLogin .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ruBeforeLogin .field{display:flex;flex-direction:column;gap:7px;color:#354f61;font-size:11px;font-weight:800}
+#ruBeforeLogin .field input, #ruBeforeLogin .field select{width:100%;border:1px solid #dbe7ee;background:#fff;outline:0;border-radius:11px;padding:13px 13px;color:#1e3e53;font-size:12px;font-weight:500;min-width:0;transition:border .15s,box-shadow .15s}
+#ruBeforeLogin .field input::placeholder{color:#9aabb6}
+#ruBeforeLogin .field input:focus, #ruBeforeLogin .field select:focus{border-color:#6eacd1;box-shadow:0 0 0 3px rgba(47,128,185,.12)}
+#ruBeforeLogin .password-wrap{display:flex;position:relative}#ruBeforeLogin .password-wrap input{padding-right:68px}#ruBeforeLogin .show-password{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;border-radius:7px;background:#f0f7fb;color:var(--blue-dark);font-size:10px;font-weight:800;padding:6px 8px}
+#ruBeforeLogin .form-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;color:#6f8391}
+#ruBeforeLogin .remember{display:flex;gap:7px;align-items:center}#ruBeforeLogin .remember input{accent-color:var(--blue);margin:0}
+#ruBeforeLogin .minor-link{border:0;background:none;padding:0;color:var(--blue-strong);font-size:10px;font-weight:850}
+#ruBeforeLogin .auth-submit{width:100%;border:0;border-radius:11px;padding:14px 16px;background:var(--blue);color:#fff;font-size:12px;font-weight:900;box-shadow:0 8px 18px rgba(47,128,185,.2);display:flex;align-items:center;justify-content:center;gap:9px}
+#ruBeforeLogin .auth-submit:hover{background:var(--blue-dark)}
+#ruBeforeLogin .auth-divider{display:flex;align-items:center;gap:12px;color:#91a3af;font-size:9px;text-transform:uppercase;letter-spacing:.8px;margin:1px 0}#ruBeforeLogin .auth-divider:before, #ruBeforeLogin .auth-divider:after{content:"";height:1px;background:#e3edf3;flex:1}
+#ruBeforeLogin .auth-note{display:flex;align-items:flex-start;gap:8px;padding:12px 13px;border-radius:10px;background:#edf6fb;border:1px solid #dbeaf4;color:#557386;font-size:10px;line-height:1.55}
+#ruBeforeLogin .auth-note .note-symbol{color:var(--blue-dark);font-size:14px}
+#ruBeforeLogin .auth-switch{font-size:11px;text-align:center;color:#718491;margin:0}#ruBeforeLogin .auth-switch button{border:0;background:none;color:var(--blue-strong);font-weight:900;padding:0}
+#ruBeforeLogin .status-message{display:none;border-radius:10px;padding:11px 12px;background:#fff7de;border:1px solid #efd98c;color:#765b14;font-size:11px;line-height:1.6}#ruBeforeLogin .status-message.show{display:block}
+#ruBeforeLogin .file-note{color:#899aa5;font-size:9px;line-height:1.45;font-weight:500}
+#ruBeforeLogin .auth-bottom{border-top:1px solid #e8eff4;margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;gap:10px;color:#81939f;font-size:9px}
+@media(max-width:1000px){#ruBeforeLogin .nav{gap:17px}#ruBeforeLogin .hero{grid-template-columns:minmax(0,1fr) minmax(350px,.9fr);gap:32px}#ruBeforeLogin .hero h1{font-size:clamp(40px,5vw,57px)}#ruBeforeLogin .auth-page{grid-template-columns:minmax(0,.9fr) minmax(420px,1fr)}#ruBeforeLogin .auth-photo-panel{padding:26px 30px}#ruBeforeLogin .auth-side{padding:32px 27px}}
+@media(max-width:800px){#ruBeforeLogin .topbar{width:calc(100% - 36px);height:76px}#ruBeforeLogin .nav{display:none}#ruBeforeLogin .nav-actions .btn-outline{display:none}#ruBeforeLogin .hero{width:calc(100% - 36px);grid-template-columns:1fr;padding:44px 0 54px;gap:34px}#ruBeforeLogin .hero-copy{max-width:720px}#ruBeforeLogin .hero h1{font-size:clamp(42px,8vw,66px)}#ruBeforeLogin .hero-visual{width:min(100%,660px);margin:auto;padding:0 0 16px 12px}#ruBeforeLogin .hero-photo-frame{aspect-ratio:1.35/1;min-height:300px}#ruBeforeLogin .floating-card{left:0}#ruBeforeLogin .section{width:calc(100% - 36px);padding:55px 0}#ruBeforeLogin .idea-grid{grid-template-columns:1fr 1fr}#ruBeforeLogin .idea-card:last-child{grid-column:1/-1}#ruBeforeLogin .auth-page{grid-template-columns:1fr}#ruBeforeLogin .auth-photo-panel{min-height:300px;padding:20px 22px 23px}#ruBeforeLogin .auth-photo-copy{margin:42px 0 34px}#ruBeforeLogin .auth-photo-copy h1{font-size:clamp(34px,6vw,49px);margin:12px 0}#ruBeforeLogin .auth-photo-copy p{font-size:12px}#ruBeforeLogin .auth-perks{margin-top:17px}#ruBeforeLogin .auth-photo-footer{display:none}#ruBeforeLogin .auth-side{min-height:auto;padding:36px 20px 30px}#ruBeforeLogin .auth-box{max-width:520px}#ruBeforeLogin .back-link{padding:8px 10px}#ruBeforeLogin .auth-brand .brand-mark{width:41px;height:41px}#ruBeforeLogin .auth-brand .brand-name{font-size:18px}}
+@media(max-width:540px){#ruBeforeLogin .brand-mark{width:42px;height:42px;border-radius:13px}#ruBeforeLogin .brand-name{font-size:18px}#ruBeforeLogin .brand-sub{font-size:9px}#ruBeforeLogin .nav-actions .btn{padding:11px 13px;font-size:11px}#ruBeforeLogin .hero{padding:35px 0 43px}#ruBeforeLogin .hero h1{font-size:42px;letter-spacing:-1.8px;line-height:1.08;margin:18px 0 15px}#ruBeforeLogin .hero-description{font-size:13px;line-height:1.8}#ruBeforeLogin .hero-actions{margin-top:23px;gap:9px}#ruBeforeLogin .hero-actions .btn{flex:1;padding:12px 11px;font-size:11px}#ruBeforeLogin .trust-points{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}#ruBeforeLogin .hero-visual{padding-left:7px}#ruBeforeLogin .hero-photo-frame{min-height:255px;aspect-ratio:1.05/1;border-width:5px;border-radius:22px 22px 22px 58px}#ruBeforeLogin .floating-card{width:235px;padding:13px 14px;border-radius:15px}#ruBeforeLogin .floating-rule{margin:10px 0 8px}#ruBeforeLogin .photo-label{left:12px;bottom:12px;font-size:8px;padding:8px}#ruBeforeLogin .section{padding:42px 0}#ruBeforeLogin .section-head{align-items:flex-start;flex-direction:column;margin-bottom:20px}#ruBeforeLogin .section h2{font-size:30px}#ruBeforeLogin .idea-grid{grid-template-columns:1fr}#ruBeforeLogin .idea-card, #ruBeforeLogin .idea-card:last-child{grid-column:auto;min-height:225px;padding:19px}#ruBeforeLogin .footer{width:calc(100% - 36px);flex-direction:column;align-items:flex-start;gap:8px}#ruBeforeLogin .auth-photo-panel{min-height:285px;padding:16px 17px 22px}#ruBeforeLogin .auth-photo-copy{margin:34px 0 24px}#ruBeforeLogin .auth-photo-copy h1{font-size:35px;letter-spacing:-1.1px}#ruBeforeLogin .auth-photo-copy p{font-size:11px;line-height:1.7}#ruBeforeLogin .auth-perks{gap:6px}#ruBeforeLogin .auth-perks span{font-size:9px;padding:7px 9px}#ruBeforeLogin .auth-side{padding:28px 17px}#ruBeforeLogin .auth-intro h2{font-size:29px}#ruBeforeLogin .auth-tabs{margin-bottom:18px}#ruBeforeLogin .auth-tab{font-size:10px;padding:11px 4px}#ruBeforeLogin .form-grid{grid-template-columns:1fr;gap:13px}#ruBeforeLogin .auth-form{gap:12px}#ruBeforeLogin .auth-bottom{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#ruBeforeLogin *, #ruBeforeLogin *:before, #ruBeforeLogin *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Six-photo RU campus carousel: isolated to the landing-page hero. */
+#ruBeforeLogin .hero-photo-frame{position:relative;overflow:hidden;aspect-ratio:1.08/1;min-height:370px;border-radius:30px 30px 30px 90px;background:#d8e9f5;border:7px solid #fff;box-shadow:var(--shadow);isolation:isolate}
+#ruBeforeLogin .hero-slides{position:absolute;inset:0;overflow:hidden;background:#d8e9f5}
+#ruBeforeLogin .hero-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease;pointer-events:none}
+#ruBeforeLogin .hero-slide.active{opacity:1;visibility:visible;pointer-events:auto}
+#ruBeforeLogin .hero-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transform:scale(1.01)}
+#ruBeforeLogin .hero-photo-frame:after{z-index:1;background:linear-gradient(180deg,rgba(20,54,76,0) 42%,rgba(16,54,79,.35) 100%)}
+#ruBeforeLogin .photo-label{z-index:3;bottom:58px;left:20px}
+#ruBeforeLogin .carousel-controls{position:absolute;z-index:4;right:15px;bottom:14px;display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid rgba(255,255,255,.38);border-radius:14px;background:rgba(13,43,62,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#ruBeforeLogin .carousel-arrow{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.38);border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:25px;line-height:1;transition:background .18s,transform .18s}
+#ruBeforeLogin .carousel-arrow:hover{background:rgba(255,255,255,.28);transform:scale(1.04)}
+#ruBeforeLogin .carousel-dots{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 3px}
+#ruBeforeLogin .carousel-dot{width:7px;height:7px;flex:0 0 7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.58);transition:width .2s,background .2s}
+#ruBeforeLogin .carousel-dot.active{width:19px;background:#fff}
+#ruBeforeLogin .carousel-counter{position:absolute;z-index:4;right:17px;top:16px;padding:7px 10px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(15,47,68,.48);backdrop-filter:blur(10px);color:#fff;font-size:10px;font-weight:850;letter-spacing:.4px}
+#ruBeforeLogin .carousel-arrow:focus-visible, #ruBeforeLogin .carousel-dot:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:800px){#ruBeforeLogin .hero-photo-frame{aspect-ratio:1.35/1;min-height:300px}#ruBeforeLogin .photo-label{bottom:57px}}
+@media(max-width:540px){#ruBeforeLogin .hero-photo-frame{min-height:255px;aspect-ratio:1.05/1;border-width:5px;border-radius:22px 22px 22px 58px}#ruBeforeLogin .carousel-controls{right:9px;bottom:9px;gap:5px;padding:5px 6px}#ruBeforeLogin .carousel-arrow{width:27px;height:27px;font-size:22px}#ruBeforeLogin .carousel-dots{gap:4px}#ruBeforeLogin .carousel-dot{width:6px;height:6px;flex-basis:6px}#ruBeforeLogin .carousel-dot.active{width:14px}#ruBeforeLogin .carousel-counter{top:10px;right:10px;padding:6px 8px}#ruBeforeLogin .photo-label{left:10px;bottom:53px;font-size:8px;padding:8px}}
+@media(prefers-reduced-motion:reduce){#ruBeforeLogin .hero-slide, #ruBeforeLogin .carousel-dot, #ruBeforeLogin .carousel-arrow{transition:none!important}}
+
+/* RU identity: official university emblem next to the RU Bridge name. */
+#ruBeforeLogin .brand-mark{background:#fff;border:1px solid rgba(210,225,235,.85);box-shadow:0 4px 14px rgba(25,86,128,.08);border-radius:50%;overflow:hidden}
+#ruBeforeLogin .brand-mark:before{display:none}
+#ruBeforeLogin .brand-mark img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;background:#fff}
+#ruBeforeLogin .brand-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:900;color:var(--blue-dark)}
+#ruBeforeLogin .brand-fallback[hidden]{display:none}
+/* Keep manual navigation discreet; the slideshow remains the main visual. */
+#ruBeforeLogin .carousel-controls{gap:5px;padding:4px 6px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.68);box-shadow:0 3px 12px rgba(18,67,102,.10);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#ruBeforeLogin .carousel-arrow{width:24px;height:24px;border:0;border-radius:50%;background:rgba(255,255,255,.55);color:#245d7d;font-size:20px;font-weight:500}
+#ruBeforeLogin .carousel-arrow:hover{background:#fff;transform:none}
+#ruBeforeLogin .carousel-dots{gap:5px}
+#ruBeforeLogin .carousel-dot{width:5px;height:5px;flex-basis:5px;background:rgba(35,83,111,.34)}
+#ruBeforeLogin .carousel-dot.active{width:12px;background:#2f80b9}
+#ruBeforeLogin .carousel-counter{padding:5px 8px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(255,255,255,.68);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#24506b;font-size:9px;box-shadow:0 3px 12px rgba(18,67,102,.08)}
+@media(max-width:540px){#ruBeforeLogin .carousel-controls{right:8px;bottom:8px;gap:4px;padding:4px 5px}#ruBeforeLogin .carousel-arrow{width:22px;height:22px;font-size:18px}#ruBeforeLogin .carousel-dots{gap:4px}#ruBeforeLogin .carousel-dot{width:5px;height:5px;flex-basis:5px}#ruBeforeLogin .carousel-dot.active{width:10px}#ruBeforeLogin .carousel-counter{top:9px;right:9px;padding:4px 7px}}
+
+/* RU Bridge light-blue glass theme refinements */
+#ruBeforeLogin{box-sizing:border-box;min-height:100vh;background:#eaf5fc;color:#173247}
+#ruBeforeLogin *, #ruBeforeLogin *::before, #ruBeforeLogin *::after{box-sizing:border-box}
+#ruBeforeLogin .hero-wrap{background:linear-gradient(180deg,#eaf5fc 0%,#f4faff 100%)}
+#ruBeforeLogin .idea-card{background:rgba(235,246,253,.88);border-color:#d5e9f6}
+#ruBeforeLogin .idea-card:hover{background:rgba(244,250,255,.96);border-color:#9ec9e4}
+#ruBeforeLogin .auth-page{position:relative;isolation:isolate;background:transparent;}
+#ruBeforeLogin .auth-page::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(115deg,rgba(10,54,82,.30),rgba(220,241,253,.20) 60%,rgba(12,52,77,.27)),var(--ru-auth-photo);background-position:center;background-size:cover;background-repeat:no-repeat;}
+#ruBeforeLogin .auth-photo-panel:before{background-image:linear-gradient(140deg,rgba(12,48,70,.45),rgba(22,68,95,.26) 52%,rgba(12,42,64,.40)),var(--ru-auth-photo);}
+#ruBeforeLogin .auth-side{background:rgba(226,243,253,.22);backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+#ruBeforeLogin .auth-box{padding:clamp(23px,2.5vw,34px);border:1px solid rgba(255,255,255,.72);border-radius:25px;background:rgba(231,245,253,.82);box-shadow:0 23px 75px rgba(18,60,88,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#ruBeforeLogin .mobile-back{display:inline-flex!important;align-items:center;gap:8px;margin:0 0 20px;padding:9px 12px;border:1px solid rgba(78,139,176,.35);border-radius:10px;background:rgba(244,250,255,.72);color:#205c89;font-size:11px;font-weight:800}
+#ruBeforeLogin .mobile-back:hover{background:rgba(255,255,255,.92)}
+#ruBeforeLogin .auth-tabs{background:rgba(198,226,243,.72)}
+#ruBeforeLogin .auth-tab.active{background:rgba(255,255,255,.92)}
+#ruBeforeLogin .field input, #ruBeforeLogin .field select{background:rgba(250,253,255,.88)}
+#ruBeforeLogin .field-help{font-size:10px;font-weight:500;color:#5d7281;line-height:1.5}
+#ruBeforeLogin .file-note{display:block;font-size:10px;color:#4f6c7e;line-height:1.5;font-weight:500}
+#ruBeforeLogin .auth-note{background:rgba(218,239,251,.85)}
+#ruBeforeLogin .status-message[data-kind="error"]{background:#fff0f1;border-color:#f0cdd1;color:#8e2934}
+#ruBeforeLogin .status-message[data-kind="success"]{background:#e8f7ee;border-color:#b8e2c6;color:#24613e}
+#ruBeforeLogin button:disabled{opacity:.65;cursor:wait;transform:none}
+#ruBeforeLogin .carousel-arrow{background:rgba(237,247,253,.38);border-color:rgba(255,255,255,.46);color:#214e6b;box-shadow:none;opacity:.78}
+#ruBeforeLogin .carousel-arrow:hover{background:rgba(249,253,255,.78);opacity:1}
+#ruBeforeLogin .carousel-dot{background:rgba(250,253,255,.55);border-color:rgba(40,89,120,.24)}
+#ruBeforeLogin .carousel-dot.active{background:rgba(255,255,255,.96);border-color:rgba(40,89,120,.55)}
+#ruBeforeLogin .auth-brand .brand-mark, #ruBeforeLogin .brand-mark{flex-shrink:0}
+#ruBeforeLogin .field input[type="file"]{padding:10px;background:rgba(250,253,255,.88)}
+#ruBeforeLogin .auth-box{width:min(100%,480px)}
+#ruBeforeLogin .brand-mark img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+#ruBeforeLogin .brand-mark .brand-fallback{font-size:14px;font-weight:900}
+@media(max-width:800px){
+ #ruBeforeLogin .topbar{height:auto;min-height:74px;width:calc(100% - 24px);flex-wrap:wrap;row-gap:6px;padding-top:8px;padding-bottom:8px}
+ #ruBeforeLogin .nav{display:flex;order:3;width:100%;margin-left:0;justify-content:center;gap:clamp(14px,3vw,25px);padding:8px 0 2px}
+ #ruBeforeLogin .nav a{font-size:11px}
+ #ruBeforeLogin .nav-actions .btn-outline{display:inline-flex}
+ #ruBeforeLogin .nav-actions{gap:6px}
+ #ruBeforeLogin .auth-page{grid-template-columns:1fr}
+ #ruBeforeLogin .auth-page::before{background-position:center}
+ #ruBeforeLogin .auth-photo-panel{min-height:300px}
+ #ruBeforeLogin .auth-side{min-height:auto;background:rgba(226,243,253,.22);padding:28px 20px 34px}
+ #ruBeforeLogin .auth-box{width:min(100%,540px)}
+ #ruBeforeLogin .mobile-back{display:inline-flex!important}
+}
+@media(max-width:540px){
+ #ruBeforeLogin .topbar{gap:6px}
+ #ruBeforeLogin .brand{min-width:0;gap:8px}
+ #ruBeforeLogin .brand-sub{max-width:145px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #ruBeforeLogin .nav{justify-content:space-between;gap:12px}
+ #ruBeforeLogin .nav a{font-size:10px}
+ #ruBeforeLogin .nav-actions .btn{padding:9px 10px;font-size:10px}
+ #ruBeforeLogin .auth-box{padding:21px 17px}
+ #ruBeforeLogin .mobile-back{margin-bottom:16px}
+ #ruBeforeLogin .auth-photo-footer{display:none}
+}
+@media(prefers-reduced-motion:reduce){#ruBeforeLogin *, #ruBeforeLogin *::before, #ruBeforeLogin *::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* ---------- Integration additions (keep the approved look) ---------- */
+html,body{margin:0;background:#eaf5fc}
+#ruBeforeLogin .skip-link{position:absolute;left:12px;top:-60px;z-index:50;background:#fff;color:var(--blue-dark);padding:10px 14px;border-radius:10px;font-weight:800;font-size:12px;box-shadow:0 6px 20px rgba(18,67,102,.18)}
+#ruBeforeLogin .skip-link:focus{top:12px}
+#ruBeforeLogin .status-message[data-kind="info"]{background:#eaf5fc;border-color:#bcdcf0;color:#1f5277}
+#ruBeforeLogin .minor-note{font-size:10px;line-height:1.55;color:#5d7281;margin:-2px 0 0}
+#ruBeforeLogin .signed-in-note{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;color:#3e5d72}
+#ruBeforeLogin .signed-in-note .dot{width:8px;height:8px;border-radius:50%;background:#2e9b62;box-shadow:0 0 0 4px rgba(46,155,98,.14)}
+
+/* Live, Admin-approved content from the database */
+#ruBeforeLogin .live-section{padding-top:8px}
+#ruBeforeLogin .live-stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+#ruBeforeLogin .live-stat{display:flex;align-items:baseline;gap:7px;padding:10px 14px;border-radius:12px;background:rgba(235,246,253,.88);border:1px solid #d5e9f6;font-size:11px;color:#4d687a;font-weight:700}
+#ruBeforeLogin .live-stat b{font-size:18px;color:var(--blue-dark);letter-spacing:-.4px}
+#ruBeforeLogin .live-columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#ruBeforeLogin .live-column h3{display:flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.2px;color:#244a63;margin:0 0 12px}
+#ruBeforeLogin .live-column h3 .card-icon{width:32px;height:32px;border-radius:10px;font-size:16px}
+#ruBeforeLogin .live-list{display:flex;flex-direction:column;gap:10px}
+#ruBeforeLogin .live-item{display:block;width:100%;text-align:left;border:1px solid #dfebf2;border-radius:16px;background:#fff;padding:15px 16px;box-shadow:0 6px 18px rgba(28,74,103,.04);transition:border-color .2s,transform .2s;color:inherit}
+#ruBeforeLogin .live-item:hover{border-color:#a8cee5;transform:translateY(-2px)}
+#ruBeforeLogin .live-item .card-category{font-size:9px}
+#ruBeforeLogin .live-item h4{font-size:14px;line-height:1.35;margin:6px 0 5px;color:#1c3c52}
+#ruBeforeLogin .live-item p{font-size:11px;line-height:1.65;color:#617888;margin:0}
+#ruBeforeLogin .live-item .live-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+#ruBeforeLogin .live-item .live-meta span{font-size:9px;font-weight:800;color:#2a6189;background:var(--blue-soft);border-radius:6px;padding:4px 7px}
+#ruBeforeLogin .live-empty{border:1px dashed #c9dfec;border-radius:16px;padding:20px;font-size:11px;line-height:1.7;color:#5d7281;background:rgba(244,250,255,.7)}
+#ruBeforeLogin .live-empty b{display:block;color:#244a63;font-size:12px;margin-bottom:3px}
+#ruBeforeLogin .live-loading{height:74px;border-radius:16px;background:linear-gradient(90deg,#eef6fb,#f8fbfd,#eef6fb);background-size:200% 100%;animation:ruShimmer 1.4s infinite}
+@keyframes ruShimmer{to{background-position:-200% 0}}
+@media(max-width:800px){#ruBeforeLogin .live-columns{grid-template-columns:1fr}}
+
+/* ---------- V4: Light / Dark theme switch (light mode is unchanged) ---------- */
+#ruBeforeLogin .theme-toggle{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid #cbdfea;background:#fff;color:var(--blue-dark);font-size:18px;line-height:1}
+#ruBeforeLogin .theme-toggle:hover{background:var(--blue-soft)}
+#ruBeforeLogin .theme-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#ruBeforeLogin .auth-tools{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#ruBeforeLogin .auth-tools .theme-toggle{width:38px;height:38px}
+@media(max-width:540px){#ruBeforeLogin .nav-actions .theme-toggle{width:38px;height:38px}}
+
+html[data-theme="dark"],html[data-theme="dark"] body{background:#0d1822}
+html[data-theme="dark"] #ruBeforeLogin{--blue:#3d8fcb;--blue-dark:#8cc4ec;--blue-strong:#7dbbe8;--blue-soft:#17324a;--gold-soft:#33290f;--red-soft:#3a1b20;--ink:#e4edf4;--muted:#9fb3c2;--line:#273b4c;--white:#142230;--bg:#0d1822;--shadow:0 24px 70px rgba(0,0,0,.45);background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] #ruBeforeLogin h1,html[data-theme="dark"] #ruBeforeLogin h2,html[data-theme="dark"] #ruBeforeLogin h3,html[data-theme="dark"] #ruBeforeLogin h4{color:#eef4f9}
+html[data-theme="dark"] #ruBeforeLogin .hero-wrap{background:linear-gradient(180deg,#10202e 0%,#0d1822 100%);border-color:#1d3040}
+html[data-theme="dark"] #ruBeforeLogin .hero-description,html[data-theme="dark"] #ruBeforeLogin .trust-point,html[data-theme="dark"] #ruBeforeLogin .nav a{color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .eyebrow,html[data-theme="dark"] #ruBeforeLogin .floating-card,html[data-theme="dark"] #ruBeforeLogin .idea-card,html[data-theme="dark"] #ruBeforeLogin .live-item,html[data-theme="dark"] #ruBeforeLogin .btn-outline,html[data-theme="dark"] #ruBeforeLogin .theme-toggle,html[data-theme="dark"] #ruBeforeLogin .mobile-back{background:#142230;border-color:#2a4155;color:#cfe0ec}
+html[data-theme="dark"] #ruBeforeLogin .btn-outline{color:#8cc4ec}
+html[data-theme="dark"] #ruBeforeLogin .check{background:#17324a}
+html[data-theme="dark"] #ruBeforeLogin .floating-rule,html[data-theme="dark"] #ruBeforeLogin .card-foot{background:none;border-color:#273b4c}
+html[data-theme="dark"] #ruBeforeLogin .floating-rule{background:#273b4c}
+html[data-theme="dark"] #ruBeforeLogin .avatar{border-color:#142230}
+html[data-theme="dark"] #ruBeforeLogin .idea-card p,html[data-theme="dark"] #ruBeforeLogin .live-item p,html[data-theme="dark"] #ruBeforeLogin .section-head p{color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .idea-card h3,html[data-theme="dark"] #ruBeforeLogin .live-item h4{color:#eef4f9}
+html[data-theme="dark"] #ruBeforeLogin .card-tag{background:#1b2e3e;color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .live-stat{background:#142230;border-color:#2a4155;color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .live-empty{background:#101e2a;border-color:#2a4155;color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .live-empty b{color:#e4edf4}
+html[data-theme="dark"] #ruBeforeLogin .live-loading{background:linear-gradient(90deg,#142433,#1b2f40,#142433);background-size:200% 100%}
+html[data-theme="dark"] #ruBeforeLogin .live-item .live-meta span{background:#17324a;color:#8cc4ec}
+html[data-theme="dark"] #ruBeforeLogin .footer,html[data-theme="dark"] #ruBeforeLogin .footer strong{color:#9fb3c2}
+html[data-theme="dark"] #ruBeforeLogin .signed-in-note{color:#cfe0ec}
+html[data-theme="dark"] #ruBeforeLogin .photo-label{background:rgba(20,34,48,.92);border-color:rgba(255,255,255,.12);color:#cfe0ec}
+html[data-theme="dark"] #ruBeforeLogin .carousel-controls,html[data-theme="dark"] #ruBeforeLogin .carousel-counter{background:rgba(20,34,48,.78);border-color:rgba(255,255,255,.18);color:#cfe0ec}
+html[data-theme="dark"] #ruBeforeLogin .carousel-arrow{background:rgba(255,255,255,.08);color:#cfe0ec}
+html[data-theme="dark"] #ruBeforeLogin .auth-side{background:rgba(8,20,30,.35)}
+html[data-theme="dark"] #ruBeforeLogin .auth-box{background:rgba(16,30,42,.88);border-color:rgba(255,255,255,.12);box-shadow:0 23px 75px rgba(0,0,0,.5)}
+html[data-theme="dark"] #ruBeforeLogin .auth-intro h2{color:#eef4f9}
+html[data-theme="dark"] #ruBeforeLogin .auth-intro p,html[data-theme="dark"] #ruBeforeLogin .field-help,html[data-theme="dark"] #ruBeforeLogin .minor-note,html[data-theme="dark"] #ruBeforeLogin .file-note,html[data-theme="dark"] #ruBeforeLogin .auth-switch,html[data-theme="dark"] #ruBeforeLogin .auth-bottom,html[data-theme="dark"] #ruBeforeLogin .form-meta{color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .auth-tabs{background:rgba(23,50,74,.85)}
+html[data-theme="dark"] #ruBeforeLogin .auth-tab{color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .auth-tab.active{background:#142230;color:#8cc4ec;outline-color:#2a4155}
+html[data-theme="dark"] #ruBeforeLogin .field{color:#c8d6e1}
+html[data-theme="dark"] #ruBeforeLogin .field input,html[data-theme="dark"] #ruBeforeLogin .field select{background:#0f1c28!important;border-color:#2b4255;color:#e4edf4}
+html[data-theme="dark"] #ruBeforeLogin .field input::placeholder{color:#6f8798}
+html[data-theme="dark"] #ruBeforeLogin .show-password{background:#17324a;color:#8cc4ec}
+html[data-theme="dark"] #ruBeforeLogin .auth-note{background:rgba(23,50,74,.85);border-color:#2a4155;color:#a9bccb}
+html[data-theme="dark"] #ruBeforeLogin .status-message[data-kind="info"]{background:#12283a;border-color:#23435c;color:#a9d2ef}
