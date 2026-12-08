@@ -309,3 +309,13 @@ html[data-theme="dark"] #ruBeforeLogin .field input::placeholder{color:#6f8798}
 html[data-theme="dark"] #ruBeforeLogin .show-password{background:#17324a;color:#8cc4ec}
 html[data-theme="dark"] #ruBeforeLogin .auth-note{background:rgba(23,50,74,.85);border-color:#2a4155;color:#a9bccb}
 html[data-theme="dark"] #ruBeforeLogin .status-message[data-kind="info"]{background:#12283a;border-color:#23435c;color:#a9d2ef}
+
+/* Sign-in page: one full-page photo, the left panel only adds a soft tint. */
+#ruBeforeLogin .auth-photo-panel{background:transparent}
+#ruBeforeLogin .auth-photo-panel:before{background-image:linear-gradient(140deg,rgba(12,48,70,.58),rgba(22,68,95,.34) 52%,rgba(12,42,64,.52))}
+/* Home carousel: no floating card; photo controls stacked on the right edge. */
+#ruBeforeLogin .floating-card{display:none}
+#ruBeforeLogin .carousel-controls{top:50%;bottom:auto;right:12px;transform:translateY(-50%);flex-direction:column;padding:8px 6px}
+#ruBeforeLogin .carousel-dots{flex-direction:column;padding:3px 0}
+#ruBeforeLogin .carousel-dot.active{width:7px;height:18px;flex-basis:18px}
+@media(max-width:540px){#ruBeforeLogin .carousel-controls{right:8px;bottom:auto;padding:6px 5px}#ruBeforeLogin .carousel-dot.active{width:6px;height:14px;flex-basis:14px}#ruBeforeLogin .photo-label{bottom:12px}}
